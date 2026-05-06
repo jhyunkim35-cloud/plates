@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-bg: #0a0a0a;
+  --color-surface: #141414;
+  --color-surface-raised: #1c1c1c;
+  --color-border: #2a2a2a;
+  --color-border-strong: #3a3a3a;
+
+  /* Text */
+  --color-text: #fafafa;
+  --color-text-secondary: #a8a8a8;
+  --color-text-muted: #6b6b6b;
+  --color-text-faint: #4a4a4a;
+
+  /* Accents — workout (lime), food (amber) */
+  --color-accent-lift: #c7fb47;
+  --color-accent-lift-dim: #8aae2f;
+  --color-accent-food: #f4a261;
+  --color-accent-food-dim: #b67847;
+
+  /* Semantic */
+  --color-pr: #c7fb47;
+  --color-warn: #f4a261;
+  --color-danger: #ff5c5c;
+  --color-fresh: #6bce8a;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), "Pretendard Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-geist-sans), "Pretendard Variable", sans-serif;
+
+  /* Radii — sharp, restrained */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono:vf@latest/latin-wght-normal.woff2") format("woff2-variations");
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.01em;
+}
+
+.num,
+.metric {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum", "zero";
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-accent-lift);
+  color: #000;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+.hairline {
+  background: var(--color-border);
+  height: 1px;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Safe area for PWA */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
